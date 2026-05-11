@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Profile</title>
+    <style>
+      body { font-family: sans-serif; padding: 24px; }
+      .card { max-width: 600px; margin: 40px auto; border: 1px solid #ddd; border-radius: 12px; padding: 20px; }
+      .name { font-size: 1.4em; font-weight: 700; }
+      .username { color: #666; margin-top: 6px; }
+    </style>
+  </head>
+  <body>
+    <div class="card">
+      <div class="name" id="name">Name</div>
+      <div class="username" id="username">@username</div>
+      <p id="bio">This is a simple profile view for the demo. Close this tab to return.</p>
+    </div>
+    <script>
+      const params = new URLSearchParams(window.location.search);
+      const name = params.get('name') || '';
+      const username = params.get('username') || '';
+      document.getElementById('name').innerText = name || 'Unknown';
+      document.getElementById('username').innerText = username ? ('@' + username) : '';
+    </script>
+  </body>
+</html>
